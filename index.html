@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مطعم أبو عمران | قائمة الطعام</title>
-  <meta name="description" content="قائمة طعام مطعم أبو عمران - حمص، فول، فتة، ماليزية وخدمة ديلفري" />
+  <meta name="description" content="قائمة طعام مطعم أبو عمران - داخل المحل وسفري، حمص، فول، فتة، ماليزية، علب، مشروبات، سحلب وحبايب مع خدمة ديلفري" />
   <link rel="icon" type="image/png" href="./assets/logo.png" />
 
   <!-- Arabic Calligraphy & Clean Display Fonts -->
@@ -112,14 +112,17 @@
       <!-- Category Filter Tabs -->
       <nav class="category-tabs" aria-label="تصفية القائمة">
         <button type="button" class="tab-btn active" data-category="all">الكل</button>
-        <button type="button" class="tab-btn" data-category="plates">الأطباق</button>
-        <button type="button" class="tab-btn" data-category="boxes">علب وسفري</button>
+        <button type="button" class="tab-btn" data-category="dine-in">داخل المحل</button>
+        <button type="button" class="tab-btn" data-category="takeaway">سفري</button>
+        <button type="button" class="tab-btn" data-category="boxes">علب نص كيلو / كيلو</button>
         <button type="button" class="tab-btn" data-category="drinks">مشروبات</button>
+        <button type="button" class="tab-btn" data-category="sahlab">سحلب</button>
+        <button type="button" class="tab-btn" data-category="habayeb">حبايب</button>
       </nav>
 
       <!-- Menu List -->
       <section class="menu-section" aria-label="الأصناف">
-        <ul class="menu-list" id="menuList"></ul>
+        <div class="menu-groups" id="menuList"></div>
       </section>
 
       <!-- Bottom Ornate Divider -->

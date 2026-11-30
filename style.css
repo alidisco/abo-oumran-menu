@@ -277,6 +277,47 @@ body {
   z-index: 2;
 }
 
+.menu-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.menu-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.group-heading {
+  margin: 0;
+  padding: 6px 14px;
+  border-right: 4px solid var(--gold-main);
+  border-radius: 6px;
+  background: linear-gradient(90deg, transparent 0%, rgba(184, 137, 53, 0.14) 100%);
+  font-family: "Aref Ruqaa", "Amiri", serif;
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--gold-dark);
+}
+
+.subgroup-heading {
+  margin: 6px 4px 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subgroup-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(184, 137, 53, 0.3);
+}
+
 .menu-list {
   list-style: none;
   margin: 0;

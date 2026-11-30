@@ -1,20 +1,80 @@
-// Menu items exact to the restaurant poster (prices in L.L)
+// Menu sections and items (prices in L.L)
+const MENU_CATEGORIES = [
+  { id: "dine-in", title: "داخل المحل" },
+  { id: "takeaway", title: "سفري" },
+  { id: "boxes", title: "علب نص كيلو / كيلو" },
+  { id: "drinks", title: "مشروبات" },
+  { id: "sahlab", title: "سحلب" },
+  { id: "habayeb", title: "حبايب" },
+];
+
 const MENU_ITEMS = [
-  { id: "hummus-madkouk", name: "حمص مدقوق", price: 200000, category: "plates" },
-  { id: "hummus-tahina", name: "حمص بطحينة", price: 200000, category: "plates" },
-  { id: "foul-hamod", name: "فول بحامض", price: 200000, category: "plates" },
-  { id: "foul-tahina", name: "فول بطحينة", price: 200000, category: "plates" },
-  { id: "fatteh", name: "فتة", price: 250000, category: "plates" },
-  { id: "malayzie", name: "ماليزية", price: 250000, category: "plates", isNew: true },
-  { id: "box-half", name: "علبة نص كيلو", price: 180000, category: "boxes" },
-  { id: "box-kilo", name: "علبة كيلو", price: 350000, category: "boxes" },
-  { id: "safri-plate", name: "صحن سفري", price: 250000, category: "boxes" },
-  { id: "juice", name: "عصير", price: 50000, category: "drinks" },
+  // داخل المحل
+  { id: "dine-hummus-tahina", name: "حمص بطحينة", cartName: "حمص بطحينة (داخل المحل)", price: 200000, category: "dine-in" },
+  { id: "dine-hummus-madkouk", name: "حمص مدقوق", cartName: "حمص مدقوق (داخل المحل)", price: 200000, category: "dine-in" },
+  { id: "dine-foul-hamod", name: "فول بحامض", cartName: "فول بحامض (داخل المحل)", price: 200000, category: "dine-in" },
+  { id: "dine-foul-tahina", name: "فول بطحينة", cartName: "فول بطحينة (داخل المحل)", price: 200000, category: "dine-in" },
+  { id: "dine-fatteh", name: "فتة", cartName: "فتة (داخل المحل)", price: 250000, category: "dine-in" },
+  { id: "dine-malayzie", name: "ماليزية", cartName: "ماليزية (داخل المحل)", price: 250000, category: "dine-in", isNew: true },
+  { id: "dine-labneh", name: "لبنة", cartName: "لبنة (داخل المحل)", price: 150000, category: "dine-in" },
+  { id: "dine-cheese", name: "جبنة", cartName: "جبنة (داخل المحل)", price: 150000, category: "dine-in" },
+  { id: "dine-mortadella", name: "مارتدلا", cartName: "مارتدلا (داخل المحل)", price: 150000, category: "dine-in" },
+  { id: "dine-eggs", name: "بيض", cartName: "بيض (داخل المحل)", price: 150000, category: "dine-in" },
+  { id: "dine-shanklish", name: "شنكليش", cartName: "شنكليش (داخل المحل)", price: 100000, category: "dine-in" },
+  { id: "dine-makdous", name: "مكدوس", cartName: "مكدوس (داخل المحل)", price: 100000, category: "dine-in" },
+
+  // سفري
+  { id: "takeaway-hummus-tahina", name: "حمص بطحينة", cartName: "حمص بطحينة (سفري)", price: 250000, category: "takeaway" },
+  { id: "takeaway-hummus-madkouk", name: "حمص مدقوق", cartName: "حمص مدقوق (سفري)", price: 250000, category: "takeaway" },
+  { id: "takeaway-foul-hamod", name: "فول بحامض", cartName: "فول بحامض (سفري)", price: 250000, category: "takeaway" },
+  { id: "takeaway-foul-tahina", name: "فول بطحينة", cartName: "فول بطحينة (سفري)", price: 250000, category: "takeaway" },
+  { id: "takeaway-fatteh", name: "فتة", cartName: "فتة (سفري)", price: 250000, category: "takeaway" },
+  { id: "takeaway-malayzie", name: "ماليزية", cartName: "ماليزية (سفري)", price: 250000, category: "takeaway", isNew: true },
+  { id: "takeaway-labneh", name: "لبنة", cartName: "لبنة (سفري)", price: 200000, category: "takeaway" },
+  { id: "takeaway-cheese", name: "جبنة", cartName: "جبنة (سفري)", price: 200000, category: "takeaway" },
+  { id: "takeaway-mortadella", name: "مارتدلا", cartName: "مارتدلا (سفري)", price: 200000, category: "takeaway" },
+  { id: "takeaway-eggs", name: "بيض", cartName: "بيض (سفري)", price: 200000, category: "takeaway" },
+  { id: "takeaway-shanklish", name: "شنكليش", cartName: "شنكليش (سفري)", price: 150000, category: "takeaway" },
+  { id: "takeaway-makdous", name: "مكدوس", cartName: "مكدوس (سفري)", price: 150000, category: "takeaway" },
+
+  // علب نص كيلو / كيلو
+  { id: "box-half-hummus-tahina", name: "حمص بطحينة نص كيلو", price: 180000, category: "boxes", subgroup: "علب نص كيلو" },
+  { id: "box-half-hummus-madkouk", name: "حمص مدقوق نص كيلو", price: 180000, category: "boxes", subgroup: "علب نص كيلو" },
+  { id: "box-half-foul-hamod", name: "فول بحامض نص كيلو", price: 180000, category: "boxes", subgroup: "علب نص كيلو" },
+  { id: "box-half-foul-tahina", name: "فول بطحينة نص كيلو", price: 180000, category: "boxes", subgroup: "علب نص كيلو" },
+  { id: "box-kilo-hummus-tahina", name: "حمص بطحينة كيلو", price: 350000, category: "boxes", subgroup: "علب كيلو" },
+  { id: "box-kilo-hummus-madkouk", name: "حمص مدقوق كيلو", price: 350000, category: "boxes", subgroup: "علب كيلو" },
+  { id: "box-kilo-foul-hamod", name: "فول بحامض كيلو", price: 350000, category: "boxes", subgroup: "علب كيلو" },
+  { id: "box-kilo-foul-tahina", name: "فول بطحينة كيلو", price: 350000, category: "boxes", subgroup: "علب كيلو" },
+
+  // مشروبات
+  { id: "drink-can-pepsi", name: "بيبسي", cartName: "بيبسي (تنك)", price: 100000, category: "drinks", subgroup: "تنك" },
+  { id: "drink-can-mirinda", name: "ميرندا", cartName: "ميرندا (تنك)", price: 100000, category: "drinks", subgroup: "تنك" },
+  { id: "drink-can-7up", name: "سفن اب", cartName: "سفن اب (تنك)", price: 100000, category: "drinks", subgroup: "تنك" },
+  { id: "drink-glass-pepsi", name: "بيبسي", cartName: "بيبسي (قزاز)", price: 50000, category: "drinks", subgroup: "قزاز" },
+  { id: "drink-glass-mirinda", name: "ميرندا", cartName: "ميرندا (قزاز)", price: 50000, category: "drinks", subgroup: "قزاز" },
+  { id: "drink-glass-7up", name: "سفن اب", cartName: "سفن اب (قزاز)", price: 50000, category: "drinks", subgroup: "قزاز" },
+  { id: "drink-water", name: "مي", price: 50000, category: "drinks", subgroup: "مي وشاي" },
+  { id: "drink-tea", name: "شاي", price: 50000, category: "drinks", subgroup: "مي وشاي" },
+
+  // سحلب
+  { id: "sahlab-small", name: "كباية صغيرة", cartName: "سحلب - كباية صغيرة", price: 50000, category: "sahlab" },
+  { id: "sahlab-medium", name: "كباية وسط", cartName: "سحلب - كباية وسط", price: 80000, category: "sahlab" },
+  { id: "sahlab-large", name: "كباية كبيرة", cartName: "سحلب - كباية كبيرة", price: 100000, category: "sahlab" },
+  { id: "sahlab-half", name: "نص كيلو", cartName: "سحلب - نص كيلو", price: 180000, category: "sahlab" },
+  { id: "sahlab-kilo", name: "كيلو", cartName: "سحلب - كيلو", price: 350000, category: "sahlab" },
+
+  // حبايب
+  { id: "habayeb-small", name: "كباية صغيرة", cartName: "حبايب - كباية صغيرة", price: 50000, category: "habayeb" },
+  { id: "habayeb-medium", name: "كباية وسط", cartName: "حبايب - كباية وسط", price: 80000, category: "habayeb" },
+  { id: "habayeb-large", name: "كباية كبيرة", cartName: "حبايب - كباية كبيرة", price: 100000, category: "habayeb" },
+  { id: "habayeb-half", name: "نص كيلو", cartName: "حبايب - نص كيلو", price: 180000, category: "habayeb" },
+  { id: "habayeb-kilo", name: "كيلو", cartName: "حبايب - كيلو", price: 350000, category: "habayeb" },
 ];
 
 // Restaurant phone in international format for WhatsApp (Lebanon 03/478350 -> 9613478350)
 const WHATSAPP_NUMBER = "9613478350";
-const STORAGE_KEY = "abo_oumran_cart_v1";
+const STORAGE_KEY = "abo_oumran_cart_v2";
 
 let activeCategory = "all";
 let cart = loadCart();
@@ -53,9 +113,14 @@ function saveCart() {
   }
 }
 
+function getItemLabel(item) {
+  return item.cartName || item.name;
+}
+
 function getCartEntries() {
   return MENU_ITEMS.filter((item) => (cart[item.id] || 0) > 0).map((item) => ({
     ...item,
+    displayName: getItemLabel(item),
     qty: cart[item.id],
     subtotal: item.price * cart[item.id],
   }));
@@ -103,58 +168,96 @@ function formatArabicCount(count) {
   return `${count} صنف`;
 }
 
+function createMenuItemRow(item) {
+  const qty = cart[item.id] || 0;
+  const label = getItemLabel(item);
+  const li = document.createElement("li");
+  li.className = `menu-item${qty > 0 ? " in-cart" : ""}`;
+
+  const infoDiv = document.createElement("div");
+  infoDiv.className = "item-info";
+
+  const nameSpan = document.createElement("span");
+  nameSpan.className = "item-name";
+  nameSpan.textContent = item.name;
+  infoDiv.appendChild(nameSpan);
+
+  if (item.isNew) {
+    const badge = document.createElement("span");
+    badge.className = "new-badge";
+    badge.textContent = "جديدنا";
+    infoDiv.appendChild(badge);
+  }
+
+  const priceSpan = document.createElement("span");
+  priceSpan.className = "item-price";
+  priceSpan.dir = "ltr";
+  priceSpan.textContent = formatPrice(item.price);
+
+  const controlsDiv = document.createElement("div");
+  controlsDiv.className = "item-controls";
+
+  if (qty === 0) {
+    const addBtn = document.createElement("button");
+    addBtn.type = "button";
+    addBtn.className = "add-btn";
+    addBtn.textContent = "+ أضف للسلة";
+    addBtn.addEventListener("click", () => {
+      updateQuantity(item.id, 1);
+      showToast(`تمت إضافة ${label} إلى السلة`);
+    });
+    controlsDiv.appendChild(addBtn);
+  } else {
+    controlsDiv.appendChild(createStepper(item.id, qty, label));
+  }
+
+  li.append(infoDiv, priceSpan, controlsDiv);
+  return li;
+}
+
 function renderMenu() {
-  const itemsToShow =
+  const categoriesToShow =
     activeCategory === "all"
-      ? MENU_ITEMS
-      : MENU_ITEMS.filter((item) => item.category === activeCategory);
+      ? MENU_CATEGORIES
+      : MENU_CATEGORIES.filter((cat) => cat.id === activeCategory);
 
   menuListEl.innerHTML = "";
 
-  itemsToShow.forEach((item) => {
-    const qty = cart[item.id] || 0;
-    const li = document.createElement("li");
-    li.className = `menu-item${qty > 0 ? " in-cart" : ""}`;
+  categoriesToShow.forEach((category) => {
+    const groupItems = MENU_ITEMS.filter((item) => item.category === category.id);
+    if (groupItems.length === 0) return;
 
-    const infoDiv = document.createElement("div");
-    infoDiv.className = "item-info";
+    const section = document.createElement("section");
+    section.className = "menu-group";
+    section.setAttribute("aria-label", category.title);
 
-    const nameSpan = document.createElement("span");
-    nameSpan.className = "item-name";
-    nameSpan.textContent = item.name;
-    infoDiv.appendChild(nameSpan);
+    const heading = document.createElement("h2");
+    heading.className = "group-heading";
+    heading.textContent = category.title;
+    section.appendChild(heading);
 
-    if (item.isNew) {
-      const badge = document.createElement("span");
-      badge.className = "new-badge";
-      badge.textContent = "جديدنا";
-      infoDiv.appendChild(badge);
-    }
+    let currentSubgroup = null;
+    let currentList = null;
 
-    const priceSpan = document.createElement("span");
-    priceSpan.className = "item-price";
-    priceSpan.dir = "ltr";
-    priceSpan.textContent = formatPrice(item.price);
+    groupItems.forEach((item) => {
+      const subgroup = item.subgroup || null;
+      if (!currentList || subgroup !== currentSubgroup) {
+        currentSubgroup = subgroup;
+        if (subgroup) {
+          const subHeading = document.createElement("h3");
+          subHeading.className = "subgroup-heading";
+          subHeading.textContent = subgroup;
+          section.appendChild(subHeading);
+        }
+        currentList = document.createElement("ul");
+        currentList.className = "menu-list";
+        section.appendChild(currentList);
+      }
 
-    const controlsDiv = document.createElement("div");
-    controlsDiv.className = "item-controls";
+      currentList.appendChild(createMenuItemRow(item));
+    });
 
-    if (qty === 0) {
-      const addBtn = document.createElement("button");
-      addBtn.type = "button";
-      addBtn.className = "add-btn";
-      addBtn.textContent = "+ أضف للسلة";
-      addBtn.addEventListener("click", () => {
-        updateQuantity(item.id, 1);
-        showToast(`تمت إضافة ${item.name} إلى السلة`);
-      });
-      controlsDiv.appendChild(addBtn);
-    } else {
-      controlsDiv.appendChild(createStepper(item.id, qty, item.name));
-    }
-
-    li.append(infoDiv, priceSpan, controlsDiv);
-    menuListEl.appendChild(li);
+    menuListEl.appendChild(section);
   });
 }
 
@@ -216,7 +319,7 @@ function renderCartDrawer() {
     const details = document.createElement("div");
     const title = document.createElement("div");
     title.className = "cart-item-title";
-    title.textContent = entry.name;
+    title.textContent = entry.displayName;
 
     const meta = document.createElement("div");
     meta.className = "cart-item-meta";
@@ -225,13 +328,13 @@ function renderCartDrawer() {
 
     const actions = document.createElement("div");
     actions.className = "cart-item-actions";
-    actions.appendChild(createStepper(entry.id, entry.qty, entry.name));
+    actions.appendChild(createStepper(entry.id, entry.qty, entry.displayName));
 
     const removeBtn = document.createElement("button");
     removeBtn.type = "button";
     removeBtn.className = "remove-item-btn";
     removeBtn.textContent = "🗑";
-    removeBtn.setAttribute("aria-label", `حذف ${entry.name}`);
+    removeBtn.setAttribute("aria-label", `حذف ${entry.displayName}`);
     removeBtn.addEventListener("click", () => removeFromCart(entry.id));
 
     actions.appendChild(removeBtn);
@@ -267,7 +370,7 @@ function buildOrderMessage() {
 
   const lines = ["السلام عليكم، طلب جديد من قائمة *مطعم أبو عمران*:", ""];
   entries.forEach((item, index) => {
-    lines.push(`${index + 1}. ${item.name} × ${item.qty} = ${formatPrice(item.subtotal)}`);
+    lines.push(`${index + 1}. ${item.displayName} × ${item.qty} = ${formatPrice(item.subtotal)}`);
   });
   lines.push("");
   lines.push(`*المجموع الكلي:* ${formatPrice(totalPrice)}`);
