@@ -76,7 +76,7 @@ const MENU_ITEMS = [
 const WHATSAPP_NUMBER = "9613478350";
 const STORAGE_KEY = "abo_oumran_cart_v2";
 
-let activeCategory = "dine-in";
+let activeCategory = "all";
 let cart = loadCart();
 
 const menuListEl = document.getElementById("menuList");
@@ -216,7 +216,10 @@ function createMenuItemRow(item) {
 }
 
 function renderMenu() {
-  const categoriesToShow = MENU_CATEGORIES.filter((cat) => cat.id === activeCategory);
+  const categoriesToShow =
+    activeCategory === "all"
+      ? MENU_CATEGORIES
+      : MENU_CATEGORIES.filter((cat) => cat.id === activeCategory);
 
   menuListEl.innerHTML = "";
 
